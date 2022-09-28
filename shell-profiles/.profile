@@ -26,4 +26,4 @@ if [ -d "$HOME/.local/bin" ] ; then
     PATH="$HOME/.local/bin:$PATH"
 fi
 eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
-eval "$(oh-my-posh --init --shell bash --config /mnt/d/dev/pc-config/omp-themes/mytheme_craver.omp.json)"
+eval "$(oh-my-posh --init --shell bash --config /mnt/d/pc-config/omp-themes/mytheme_craver.omp.json)"

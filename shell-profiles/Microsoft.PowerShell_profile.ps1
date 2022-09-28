@@ -8,4 +8,4 @@ $PSReadLineOptions = @{
 	PredictionViewStyle = "ListView"
 }
 Set-PSReadLineOption @PSReadLineOptions
-oh-my-posh prompt init pwsh --config D:/dev/pc-config/omp-themes/mytheme_craver.omp.json | Invoke-Expression
+oh-my-posh prompt init pwsh --config D:/pc-config/omp-themes/mytheme_craver.omp.json | Invoke-Expression

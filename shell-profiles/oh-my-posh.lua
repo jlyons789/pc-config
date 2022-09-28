@@ -1,1 +1,1 @@
-load(io.popen('oh-my-posh prompt init cmd --config="D:/dev/pc-config/omp-themes/mytheme_craver.omp.json"'):read("*a"))()
+load(io.popen('oh-my-posh prompt init cmd --config="D:/pc-config/omp-themes/mytheme_craver.omp.json"'):read("*a"))()
