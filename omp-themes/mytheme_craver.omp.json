@@ -48,9 +48,9 @@
           "background": "p:dodger-blue",
           "template": " {{ .Path }} ",
           "properties": {
-            "folder_icon": "\ufc6e",
+            "folder_icon": "\udb81\udf70 ",
             "folder_separator_icon": "\ue0b1 ",
-            "home_icon": "\uf7dd",
+            "home_icon": "\uf015",
             "style": "agnoster"
           }
         },
@@ -66,7 +66,7 @@
             "{{ if gt .Ahead 0 }}p:git-ahead{{ end }}",
             "{{ if gt .Behind 0 }}p:git-behind{{ end }}"
           ],
-          "template": "{{ .UpstreamIcon }}{{ .HEAD }}{{ .BranchStatus }}{{ if .Working.Changed }} \uF044 {{ .Working.String }}{{ end }}{{ if and (.Working.Changed) (.Staging.Changed) }} |{{ end }}{{ if .Staging.Changed }} \uF046 {{ .Staging.String }}{{ end }}{{ if gt .StashCount 0 }} \uF692 {{ .StashCount }}{{ end }} ",
+          "template": " {{ .UpstreamIcon }}{{ .HEAD }}{{ .BranchStatus }}{{ if .Working.Changed }} \uF044 {{ .Working.String }}{{ end }}{{ if and (.Working.Changed) (.Staging.Changed) }} |{{ end }}{{ if .Staging.Changed }} \uF046 {{ .Staging.String }}{{ end }}{{ if gt .StashCount 0 }} \udb80\udd93 {{ .StashCount }}{{ end }} ",
           "properties": {
             "fetch_stash_count": true,
             "fetch_status": true,
@@ -78,14 +78,14 @@
           "style": "diamond",
           "foreground": "p:black",
           "background": "p:sys-background",
-          "template": " \uf85a {{ round .PhysicalPercentUsed .Precision }}% "
+          "template": " \udb80\udf5b {{ round .PhysicalPercentUsed .Precision }}% "
         },
         {
           "type": "executiontime",
           "style": "diamond",
           "foreground": "p:black",
           "background": "p:sys-background",
-          "template": "| \ufa1a\u2800{{ .FormattedMs }} ",
+          "template": "| \udb81\udd1f {{ .FormattedMs }} ",
           "properties": {
             "style": "austin",
             "threshold": 1
@@ -97,16 +97,16 @@
           "powerline_symbol": "\ue0c4",
           "foreground": "p:black",
           "background": "p:bright-sun",
-          "template": " \uf49b {{.CurrentDate | date .Format }} ",
+          "template": " \uf017 {{.CurrentDate | date .Format }} ",
           "properties": {
             "time_format": "15:04:05"
           }
         },
         {
-          "type": "exit",
+          "type": "status",
           "style": "plain",
           "foreground": "p:red",
-          "template": "{{ if gt .Code 0 }} \ue009 {{ .Meaning }} \ue009{{ end }}"
+          "template": "{{ if .Error }} \ue009 {{ reason .Code }} \ue009{{ end }}"
         }
       ],
       "type": "prompt"
@@ -145,7 +145,7 @@
             "{{ if eq .OS \"windows\"}}p:windows-blue{{ end }}",
             "{{ if eq .OS \"ubuntu\"}}p:ubuntu-orange{{ end }}"
           ],
-          "template": "\uf989"
+          "template": "\udb81\udc8a"
         }
       ],
       "type": "prompt"
