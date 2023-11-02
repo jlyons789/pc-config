@@ -23,7 +23,7 @@
         {
           "type": "os",
           "style": "powerline",
-          "powerline_symbol": "\ue0c4",
+          "powerline_symbol": "\ue0c6",
           "foreground": "p:white",
           "background": "transparent",
           "foreground_templates": [
@@ -35,7 +35,7 @@
         {
           "type": "dotnet",
           "style": "powerline",
-          "powerline_symbol": "\ue0c4",
+          "powerline_symbol": "\ue0c6",
           "foreground": "p:white",
           "background": "p:windows-blue",
           "template": " \ue70c {{ if .Unsupported }}\uf071{{ else }}{{ .Full }}{{ end }} "
@@ -43,12 +43,12 @@
         {
           "type": "path",
           "style": "powerline",
-          "powerline_symbol": "\ue0c4",
+          "powerline_symbol": "\ue0c6",
           "foreground": "p:black",
           "background": "p:dodger-blue",
           "template": " {{ .Path }} ",
           "properties": {
-            "folder_icon": "\udb81\udf70 ",
+            "folder_icon": "\udb81\udf70",
             "folder_separator_icon": "\ue0b1 ",
             "home_icon": "\uf015",
             "style": "agnoster"
@@ -57,7 +57,7 @@
         {
           "type": "git",
           "style": "powerline",
-          "powerline_symbol": "\ue0c4",
+          "powerline_symbol": "\ue0c6",
           "foreground": "p:black",
           "background": "p:git-background",
           "background_templates": [
@@ -66,7 +66,7 @@
             "{{ if gt .Ahead 0 }}p:git-ahead{{ end }}",
             "{{ if gt .Behind 0 }}p:git-behind{{ end }}"
           ],
-          "template": " {{ .UpstreamIcon }}{{ .HEAD }}{{ .BranchStatus }}{{ if .Working.Changed }} \uF044 {{ .Working.String }}{{ end }}{{ if and (.Working.Changed) (.Staging.Changed) }} |{{ end }}{{ if .Staging.Changed }} \uF046 {{ .Staging.String }}{{ end }}{{ if gt .StashCount 0 }} \udb80\udd93 {{ .StashCount }}{{ end }} ",
+          "template": " {{ .UpstreamIcon }}{{ .HEAD }}{{if .BranchStatus }} {{ .BranchStatus }}{{ end }}{{ if .Working.Changed }} \uf044 {{ .Working.String }}{{ end }}{{ if and (.Working.Changed) (.Staging.Changed) }} |{{ end }}{{ if .Staging.Changed }} \uf046 {{ .Staging.String }}{{ end }}{{ if gt .StashCount 0 }} \ueb4b {{ .StashCount }}{{ end }} ",
           "properties": {
             "fetch_stash_count": true,
             "fetch_status": true,
@@ -78,7 +78,7 @@
           "style": "diamond",
           "foreground": "p:black",
           "background": "p:sys-background",
-          "template": " \udb80\udf5b {{ round .PhysicalPercentUsed .Precision }}% "
+          "template": "\udb80\udf5b {{ round .PhysicalPercentUsed .Precision }}% "
         },
         {
           "type": "executiontime",
@@ -94,7 +94,7 @@
         {
           "type": "time",
           "style": "powerline",
-          "powerline_symbol": "\ue0c4",
+          "powerline_symbol": "\ue0c6",
           "foreground": "p:black",
           "background": "p:bright-sun",
           "template": " \uf017 {{.CurrentDate | date .Format }} ",
@@ -115,6 +115,17 @@
       "newline": true,
       "alignment": "left",
       "segments": [
+        {
+          "type": "session",
+          "foreground": "p:white",
+          "background": "transparent",
+          "style": "powerline",
+          "powerline_symbol": "",
+          "foreground_templates": [
+            "{{ if .Root }}p:red{{ else}}p:white{{ end }}"
+          ],
+          "template": "\uf2c0 {{ .UserName }}: "
+        },
         {
           "type": "shell",
           "foreground": "p:white",
