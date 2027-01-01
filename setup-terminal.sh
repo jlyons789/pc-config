@@ -83,3 +83,24 @@ sed -i "/$MARKER_START/,/$MARKER_END/d" "$HOME/.bashrc"
 printf "\n%s\n" "$BLOCK" >> "$HOME/.bashrc"
 
 echo "Done! Run 'source ~/.bashrc' (or open a new terminal) to apply."
+
+# Install CaskaydiaCove Nerd Font Mono on local Linux desktops (skip on --ssh-only and WSL)
+if [ "$SSH_ONLY" = false ] && ! grep -qi microsoft /proc/version 2>/dev/null; then
+  FONT_DIR="$HOME/.local/share/fonts"
+  if ! fc-list 2>/dev/null | grep -qi "CaskaydiaCove Nerd Font Mono"; then
+    echo "Installing CaskaydiaCove Nerd Font Mono..."
+    mkdir -p "$FONT_DIR"
+    TMP_ZIP="$(mktemp /tmp/CascadiaCode.XXXXXX.zip)"
+    if curl -fsSL "https://github.com/ryanoasis/nerd-fonts/releases/latest/download/CascadiaCode.zip" -o "$TMP_ZIP"; then
+      unzip -qo "$TMP_ZIP" "CaskaydiaCoveNerdFontMono-*.ttf" -d "$FONT_DIR"
+      rm -f "$TMP_ZIP"
+      fc-cache -fv "$FONT_DIR" >/dev/null 2>&1 || true
+      echo "Installed CaskaydiaCove Nerd Font Mono."
+    else
+      rm -f "$TMP_ZIP"
+      echo "Warning: Could not download CaskaydiaCove Nerd Font Mono."
+    fi
+  else
+    echo "CaskaydiaCove Nerd Font Mono is already installed."
+  fi
+fi
