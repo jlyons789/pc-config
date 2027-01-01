@@ -14,7 +14,7 @@ Automated, idempotent setup scripts for syncing my **Oh My Posh** terminal theme
 Run this in **PowerShell** (`pwsh`) to install Oh My Posh & Clink (if missing), enable Clink autorun for CMD, and configure automatic Gist caching with local fallback:
 
 ```powershell
-irm [https://raw.githubusercontent.com/jlyons789/pc-config/main/setup-terminal.ps1](https://raw.githubusercontent.com/jlyons789/pc-config/main/setup-terminal.ps1) | iex
+irm https://raw.githubusercontent.com/jlyons789/pc-config/main/setup-terminal.ps1 | iex
 ```
 
 Open a new **PowerShell** or **Command Prompt** tab (or run `. $PROFILE`) to apply.
@@ -25,7 +25,7 @@ Open a new **PowerShell** or **Command Prompt** tab (or run `. $PROFILE`) to app
 Always loads Oh My Posh in `~/.bashrc` with Gist auto-caching and offline fallback:
 
 ```bash
-curl -fsSL [https://raw.githubusercontent.com/jlyons789/pc-config/main/setup-terminal.sh](https://raw.githubusercontent.com/jlyons789/pc-config/main/setup-terminal.sh) | bash
+curl -fsSL https://raw.githubusercontent.com/jlyons789/pc-config/main/setup-terminal.sh | bash
 ```
 
 Reload with `source ~/.bashrc` (or open a new terminal).
@@ -36,7 +36,7 @@ Reload with `source ~/.bashrc` (or open a new terminal).
 Pass `--ssh-only` so Oh My Posh only initializes when `$SSH_TTY` is set—keeping the Proxmox web UI console (`vncterm`/noVNC) clean without broken Nerd Font glyphs:
 
 ```bash
-curl -fsSL [https://raw.githubusercontent.com/jlyons789/pc-config/main/setup-terminal.sh](https://raw.githubusercontent.com/jlyons789/pc-config/main/setup-terminal.sh) | bash -s -- --ssh-only
+curl -fsSL https://raw.githubusercontent.com/jlyons789/pc-config/main/setup-terminal.sh | bash -s -- --ssh-only
 ```
 
 Reload with `source ~/.bashrc`.
