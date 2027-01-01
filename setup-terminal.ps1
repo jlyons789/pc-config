@@ -92,3 +92,61 @@ Set-Content -Path $luaPath -Value $luaContent -Encoding UTF8
 Write-Host "Updated CMD Clink script: $luaPath" -ForegroundColor Green
 
 Write-Host "`nDone! Open a new PowerShell or CMD tab (or run '. `$PROFILE') to see your theme." -ForegroundColor Cyan
+
+# 5. Install CaskaydiaCove Nerd Font Mono if missing & set in Windows Terminal
+$fontName = "CaskaydiaCove Nerd Font Mono"
+$fontFilePattern = "CaskaydiaCoveNerdFontMono-*.ttf"
+$userFontsDir = "$env:LOCALAPPDATA\Microsoft\Windows\Fonts"
+$sysFontsDir  = "$env:WINDIR\Fonts"
+
+$fontInstalled = (Test-Path "$userFontsDir\$fontFilePattern") -or (Test-Path "$sysFontsDir\$fontFilePattern")
+if (-not $fontInstalled) {
+    Write-Host "Installing $fontName..." -ForegroundColor Yellow
+    $zipPath = "$env:TEMP\CascadiaCode.zip"
+    $extractDir = "$env:TEMP\CascadiaCode-NF"
+    $url = "https://github.com/ryanoasis/nerd-fonts/releases/latest/download/CascadiaCode.zip"
+
+    try {
+        Invoke-WebRequest -Uri $url -OutFile $zipPath -ErrorAction Stop
+        if (Test-Path $extractDir) { Remove-Item -Recurse -Force $extractDir }
+        Expand-Archive -Path $zipPath -DestinationPath $extractDir -Force
+
+        New-Item -ItemType Directory -Force -Path $userFontsDir | Out-Null
+        $regPath = "HKCU:\Software\Microsoft\Windows NT\CurrentVersion\Fonts"
+        Get-ChildItem -Path $extractDir -Filter $fontFilePattern | ForEach-Object {
+            $dest = Join-Path $userFontsDir $_.Name
+            Copy-Item -Path $_.FullName -Destination $dest -Force
+            $displayName = ($_.BaseName -replace "CaskaydiaCoveNerdFontMono-", "CaskaydiaCove Nerd Font Mono ") + " (TrueType)"
+            Set-ItemProperty -Path $regPath -Name $displayName -Value $dest -ErrorAction SilentlyContinue
+        }
+        Remove-Item -Force $zipPath -ErrorAction SilentlyContinue
+        Remove-Item -Recurse -Force $extractDir -ErrorAction SilentlyContinue
+        Write-Host "Installed $fontName." -ForegroundColor Green
+    } catch {
+        Write-Host "Warning: Could not download/install $fontName: $_" -ForegroundColor Yellow
+    }
+} else {
+    Write-Host "$fontName is already installed." -ForegroundColor Green
+}
+
+# Set default font in Windows Terminal settings.json (applies to PowerShell, CMD, and WSL)
+$wtPaths = @(
+    "$env:LOCALAPPDATA\Packages\Microsoft.WindowsTerminal_8wekyb3d8bbwe\LocalState\settings.json",
+    "$env:LOCALAPPDATA\Packages\Microsoft.WindowsTerminalPreview_8wekyb3d8bbwe\LocalState\settings.json",
+    "$env:LOCALAPPDATA\Microsoft\Windows Terminal\settings.json"
+)
+foreach ($wtSettings in $wtPaths) {
+    if (Test-Path $wtSettings) {
+        try {
+            $json = Get-Content $wtSettings -Raw | ConvertFrom-Json
+            if (-not $json.profiles) { $json | Add-Member -NotePropertyName profiles -NotePropertyValue @{} }
+            if (-not $json.profiles.defaults) { $json.profiles | Add-Member -NotePropertyName defaults -NotePropertyValue @{} }
+            if (-not $json.profiles.defaults.font) { $json.profiles.defaults | Add-Member -NotePropertyName font -NotePropertyValue @{} }
+            $json.profiles.defaults.font.face = $fontName
+            $json | ConvertTo-Json -Depth 32 | Set-Content -Path $wtSettings -Encoding UTF8
+            Write-Host "Set Windows Terminal default font to '$fontName' in: $wtSettings" -ForegroundColor Green
+        } catch {
+            Write-Host "Warning: Could not update $wtSettings (it may contain JSON comments)." -ForegroundColor Yellow
+        }
+    }
+}
